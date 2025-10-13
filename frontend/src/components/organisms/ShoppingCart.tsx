@@ -97,10 +97,24 @@ export const ShoppingCart: React.FC<ShoppingCartProps> = ({
     try {
       const sessionId = getSessionId();
       console.log('ShoppingCart createOrder - sessionId:', sessionId, 'cart:', cart);
-      const response = await axios.post(`${API_BASE}/orders`, {
+      
+      // Enviar los productos del carrito directamente en el request
+      const orderData = {
         customerInfo,
-        discountCode: appliedDiscount?.code
-      }, {
+        discountCode: appliedDiscount?.code,
+        cartItems: cart.map(item => ({
+          id: item.id,
+          title: item.title,
+          price: item.price,
+          image: item.image,
+          category: item.category || 'unknown',
+          quantity: item.quantity
+        }))
+      };
+      
+      console.log('ShoppingCart createOrder - orderData:', orderData);
+      
+      const response = await axios.post(`${API_BASE}/orders`, orderData, {
         headers: { 'x-session-id': sessionId }
       });
 

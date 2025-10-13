@@ -29,12 +29,16 @@ class OrderController {
    */
   async createOrder(req, res) {
     try {
-      const { customerInfo, discountCode } = req.body;
+      const { customerInfo, discountCode, cartItems } = req.body;
       
-      // Get cart from request (injected by middleware)
-      const cartItems = req.cartItems || [];
+      // Usar cartItems del request si están disponibles, sino usar el middleware
+      const items = cartItems || req.cartItems || [];
       
-      const order = await this.orderService.createOrder(customerInfo, cartItems, discountCode);
+      console.log('OrderController.createOrder - cartItems from request:', cartItems);
+      console.log('OrderController.createOrder - req.cartItems from middleware:', req.cartItems);
+      console.log('OrderController.createOrder - final items:', items);
+      
+      const order = await this.orderService.createOrder(customerInfo, items, discountCode);
       res.json({ success: true, order });
     } catch (error) {
       if (error.message === 'Invalid customer information') {
