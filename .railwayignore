@@ -1,0 +1,6 @@
+# Ignore frontend files for backend deployment
+frontend/
+*.md
+docker-compose.yml
+test-sanitization.js
+.gitignore
