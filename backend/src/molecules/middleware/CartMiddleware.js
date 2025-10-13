@@ -17,8 +17,10 @@ class CartMiddleware {
    */
   injectCartData(req, res, next) {
     const sessionId = req.headers['x-session-id'] || 'default';
+    console.log('CartMiddleware.injectCartData - sessionId:', sessionId);
     const cartService = this.cartController.getCartService();
     req.cartItems = cartService.getCart(sessionId);
+    console.log('CartMiddleware.injectCartData - cartItems:', req.cartItems);
     next();
   }
 

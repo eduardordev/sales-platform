@@ -15,7 +15,9 @@ class CartController {
    */
   getCart(req, res) {
     const sessionId = req.headers['x-session-id'] || 'default';
+    console.log('CartController.getCart - sessionId:', sessionId);
     const cart = this.cartService.getCart(sessionId);
+    console.log('CartController.getCart - cart:', cart);
     res.json(cart);
   }
 
@@ -28,7 +30,9 @@ class CartController {
     try {
       const { product, quantity = 1 } = req.body;
       const sessionId = req.headers['x-session-id'] || 'default';
+      console.log('CartController.addToCart - sessionId:', sessionId, 'product:', product);
       const result = this.cartService.addToCart(product, quantity, sessionId);
+      console.log('CartController.addToCart - result:', result);
       res.json(result);
     } catch (error) {
       res.status(500).json({ error: error.message });
