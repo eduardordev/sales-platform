@@ -35,9 +35,6 @@ const getSessionId = () => {
   if (!sessionId) {
     sessionId = 'session_' + Math.random().toString(36).substr(2, 9) + '_' + Date.now();
     localStorage.setItem('sessionId', sessionId);
-    console.log('ShoppingCart - New session ID created:', sessionId);
-  } else {
-    console.log('ShoppingCart - Using existing session ID:', sessionId);
   }
   return sessionId;
 };
@@ -96,7 +93,6 @@ export const ShoppingCart: React.FC<ShoppingCartProps> = ({
     setIsCreatingOrder(true);
     try {
       const sessionId = getSessionId();
-      console.log('ShoppingCart createOrder - sessionId:', sessionId, 'cart:', cart);
       
       // Enviar los productos del carrito directamente en el request
       const orderData = {
@@ -112,13 +108,10 @@ export const ShoppingCart: React.FC<ShoppingCartProps> = ({
         }))
       };
       
-      console.log('ShoppingCart createOrder - orderData:', orderData);
-      
       const response = await axios.post(`${API_BASE}/orders`, orderData, {
         headers: { 'x-session-id': sessionId }
       });
 
-      console.log('ShoppingCart createOrder - response:', response.data);
       toast.success('¡Pedido creado exitosamente!');
       setShowCheckoutModal(false);
       setAppliedDiscount(null); // Limpiar descuento aplicado

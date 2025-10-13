@@ -18,9 +18,6 @@ const getSessionId = () => {
   if (!sessionId) {
     sessionId = 'session_' + Math.random().toString(36).substr(2, 9) + '_' + Date.now();
     localStorage.setItem('sessionId', sessionId);
-    console.log('Frontend - New session ID created:', sessionId);
-  } else {
-    console.log('Frontend - Using existing session ID:', sessionId);
   }
   return sessionId;
 };
@@ -84,11 +81,9 @@ export default function Home() {
   const fetchCart = async () => {
     try {
       const sessionId = getSessionId();
-      console.log('Frontend fetchCart - sessionId:', sessionId);
       const response = await axios.get(`${API_BASE}/cart`, {
         headers: { 'x-session-id': sessionId }
       });
-      console.log('Frontend fetchCart - response:', response.data);
       setCart(response.data);
     } catch (error) {
       console.error('Error fetching cart:', error);
@@ -135,7 +130,6 @@ export default function Home() {
   const addToCart = async (product: Product, quantity: number = 1) => {
     try {
       const sessionId = getSessionId();
-      console.log('Frontend addToCart - sessionId:', sessionId, 'product:', product);
       await axios.post(`${API_BASE}/cart/add`, { product, quantity }, {
         headers: { 'x-session-id': sessionId }
       });

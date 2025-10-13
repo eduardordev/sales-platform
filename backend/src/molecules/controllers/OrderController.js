@@ -34,9 +34,6 @@ class OrderController {
       // Usar cartItems del request si están disponibles, sino usar el middleware
       const items = cartItems || req.cartItems || [];
       
-      console.log('OrderController.createOrder - cartItems from request:', cartItems);
-      console.log('OrderController.createOrder - req.cartItems from middleware:', req.cartItems);
-      console.log('OrderController.createOrder - final items:', items);
       
       const order = await this.orderService.createOrder(customerInfo, items, discountCode);
       res.json({ success: true, order });
