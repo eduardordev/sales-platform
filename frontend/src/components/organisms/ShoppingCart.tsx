@@ -96,18 +96,25 @@ export const ShoppingCart: React.FC<ShoppingCartProps> = ({
     setIsCreatingOrder(true);
     try {
       const sessionId = getSessionId();
-      await axios.post(`${API_BASE}/orders`, {
+      console.log('ShoppingCart createOrder - sessionId:', sessionId, 'cart:', cart);
+      const response = await axios.post(`${API_BASE}/orders`, {
         customerInfo,
         discountCode: appliedDiscount?.code
       }, {
         headers: { 'x-session-id': sessionId }
       });
 
+      console.log('ShoppingCart createOrder - response:', response.data);
       toast.success('¡Pedido creado exitosamente!');
       setShowCheckoutModal(false);
       setAppliedDiscount(null); // Limpiar descuento aplicado
       setDiscountCode(''); // Limpiar código de descuento
-      onClearCart(); // Limpiar el carrito después de crear la orden
+      
+      // Solo limpiar el carrito si la orden se creó exitosamente
+      if (response.data.success && response.data.order) {
+        onClearCart(); // Limpiar el carrito después de crear la orden
+      }
+      
       onClose();
     } catch (error: any) {
       console.error('Error creating order:', error);
