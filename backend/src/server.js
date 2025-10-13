@@ -27,10 +27,12 @@ class Server {
     this.app.use(apiModule.getBasePath(), apiModule.getRouter());
     
     this.app.get('/health', (req, res) => {
-      res.json({ 
+      res.status(200).json({ 
         status: 'OK', 
         timestamp: new Date().toISOString(),
-        environment: CONFIG.NODE_ENV 
+        environment: CONFIG.NODE_ENV,
+        port: CONFIG.PORT,
+        uptime: process.uptime()
       });
     });
     
@@ -57,12 +59,17 @@ class Server {
 
   async start() {
     try {
-      await database.connect();
+      // Try to connect to database, but don't fail if it's not available
+      try {
+        await database.connect();
+        console.log('Database connected successfully');
+      } catch (dbError) {
+        console.warn('Database connection failed, but continuing without DB:', dbError.message);
+      }
       
       this.app.listen(this.port, () => {
         console.log('Server running on port', this.port);
         console.log('API available at http://localhost:' + this.port + '/api');
-        console.log('Database: PostgreSQL with Prisma');
         console.log('Architecture: Molecular');
         console.log('Health check: http://localhost:' + this.port + '/health');
       });
