@@ -17,6 +17,10 @@ npx prisma generate
 echo "🗄️ Running database migrations..."
 npx prisma db push
 
+# Clear existing seed data and regenerate
+echo "🧹 Clearing existing seed data..."
+npx prisma db seed --reset
+
 # Seed initial data
 echo "🌱 Seeding initial data..."
 npm run seed
