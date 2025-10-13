@@ -14,7 +14,8 @@ class CartController {
    * @param {Object} res - Express response object
    */
   getCart(req, res) {
-    const cart = this.cartService.getCart();
+    const sessionId = req.headers['x-session-id'] || 'default';
+    const cart = this.cartService.getCart(sessionId);
     res.json(cart);
   }
 
@@ -26,7 +27,8 @@ class CartController {
   addToCart(req, res) {
     try {
       const { product, quantity = 1 } = req.body;
-      const result = this.cartService.addToCart(product, quantity);
+      const sessionId = req.headers['x-session-id'] || 'default';
+      const result = this.cartService.addToCart(product, quantity, sessionId);
       res.json(result);
     } catch (error) {
       res.status(500).json({ error: error.message });
@@ -42,7 +44,8 @@ class CartController {
     try {
       const { id } = req.params;
       const { quantity } = req.body;
-      const result = this.cartService.updateCartItem(id, quantity);
+      const sessionId = req.headers['x-session-id'] || 'default';
+      const result = this.cartService.updateCartItem(id, quantity, sessionId);
       res.json(result);
     } catch (error) {
       res.status(500).json({ error: error.message });
@@ -57,7 +60,8 @@ class CartController {
   removeFromCart(req, res) {
     try {
       const { id } = req.params;
-      const result = this.cartService.removeFromCart(id);
+      const sessionId = req.headers['x-session-id'] || 'default';
+      const result = this.cartService.removeFromCart(id, sessionId);
       res.json(result);
     } catch (error) {
       res.status(500).json({ error: error.message });
@@ -71,7 +75,8 @@ class CartController {
    */
   clearCart(req, res) {
     try {
-      const result = this.cartService.clearCart();
+      const sessionId = req.headers['x-session-id'] || 'default';
+      const result = this.cartService.clearCart(sessionId);
       res.json(result);
     } catch (error) {
       res.status(500).json({ error: error.message });

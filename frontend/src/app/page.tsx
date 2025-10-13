@@ -12,6 +12,16 @@ import { API_CONFIG } from '../lib/api-config';
 
 const API_BASE = API_CONFIG.BASE_URL;
 
+// Generar session ID único
+const getSessionId = () => {
+  let sessionId = localStorage.getItem('sessionId');
+  if (!sessionId) {
+    sessionId = 'session_' + Math.random().toString(36).substr(2, 9) + '_' + Date.now();
+    localStorage.setItem('sessionId', sessionId);
+  }
+  return sessionId;
+};
+
 interface Product {
   id: number;
   title: string;
@@ -70,7 +80,10 @@ export default function Home() {
 
   const fetchCart = async () => {
     try {
-      const response = await axios.get(`${API_BASE}/cart`);
+      const sessionId = getSessionId();
+      const response = await axios.get(`${API_BASE}/cart`, {
+        headers: { 'x-session-id': sessionId }
+      });
       setCart(response.data);
     } catch (error) {
       console.error('Error fetching cart:', error);
@@ -116,7 +129,10 @@ export default function Home() {
 
   const addToCart = async (product: Product, quantity: number = 1) => {
     try {
-      await axios.post(`${API_BASE}/cart/add`, { product, quantity });
+      const sessionId = getSessionId();
+      await axios.post(`${API_BASE}/cart/add`, { product, quantity }, {
+        headers: { 'x-session-id': sessionId }
+      });
       fetchCart();
       toast.success(`${quantity} ${quantity === 1 ? 'item' : 'items'} added to cart!`);
     } catch (error) {
@@ -127,16 +143,34 @@ export default function Home() {
 
   const removeFromCart = async (productId: number) => {
     try {
-      await axios.delete(`${API_BASE}/cart/${productId}`);
+      const sessionId = getSessionId();
+      await axios.delete(`${API_BASE}/cart/${productId}`, {
+        headers: { 'x-session-id': sessionId }
+      });
       fetchCart();
     } catch (error) {
       console.error('Error removing from cart:', error);
     }
   };
 
+  const clearCart = async () => {
+    try {
+      const sessionId = getSessionId();
+      await axios.delete(`${API_BASE}/cart`, {
+        headers: { 'x-session-id': sessionId }
+      });
+      fetchCart();
+    } catch (error) {
+      console.error('Error clearing cart:', error);
+    }
+  };
+
   const updateQuantity = async (productId: number, quantity: number) => {
     try {
-      await axios.put(`${API_BASE}/cart/${productId}`, { quantity });
+      const sessionId = getSessionId();
+      await axios.put(`${API_BASE}/cart/${productId}`, { quantity }, {
+        headers: { 'x-session-id': sessionId }
+      });
       fetchCart();
     } catch (error) {
       console.error('Error updating quantity:', error);
@@ -283,7 +317,7 @@ export default function Home() {
               cartTotal={cartTotal}
               onRemove={removeFromCart}
               onUpdateQuantity={updateQuantity}
-              onClearCart={() => setCart([])}
+              onClearCart={clearCart}
               onClose={() => setShowCart(false)}
             />
           ) : loading ? (

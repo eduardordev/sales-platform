@@ -16,8 +16,9 @@ class CartMiddleware {
    * @param {Function} next - Express next function
    */
   injectCartData(req, res, next) {
+    const sessionId = req.headers['x-session-id'] || 'default';
     const cartService = this.cartController.getCartService();
-    req.cartItems = cartService.getCart();
+    req.cartItems = cartService.getCart(sessionId);
     next();
   }
 
@@ -35,8 +36,9 @@ class CartMiddleware {
     // Override json method to clear cart after successful response
     res.json = function(data) {
       if (data.success && data.order) {
+        const sessionId = req.headers['x-session-id'] || 'default';
         const cartService = self.cartController.getCartService();
-        cartService.clearCart();
+        cartService.clearCart(sessionId);
       }
       return originalJson.call(this, data);
     };

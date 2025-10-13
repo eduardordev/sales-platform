@@ -1,19 +1,21 @@
 class CartService {
   constructor() {
-    this.cart = [];
+    // Usar un Map para almacenar carritos por sesión
+    this.carts = new Map();
   }
 
-  getCart() {
-    return this.cart;
+  getCart(sessionId = 'default') {
+    return this.carts.get(sessionId) || [];
   }
 
-  addToCart(product, quantity = 1) {
-    const existingItem = this.cart.find(item => item.id === product.id);
+  addToCart(product, quantity = 1, sessionId = 'default') {
+    const cart = this.getCart(sessionId);
+    const existingItem = cart.find(item => item.id === product.id);
     
     if (existingItem) {
       existingItem.quantity += quantity;
     } else {
-      this.cart.push({
+      cart.push({
         id: product.id,
         title: product.title,
         price: product.price,
@@ -23,30 +25,36 @@ class CartService {
       });
     }
     
-    return { success: true, cart: this.cart };
+    this.carts.set(sessionId, cart);
+    return { success: true, cart: cart };
   }
 
-  updateCartItem(id, quantity) {
-    const item = this.cart.find(item => item.id === parseInt(id));
+  updateCartItem(id, quantity, sessionId = 'default') {
+    const cart = this.getCart(sessionId);
+    const item = cart.find(item => item.id === parseInt(id));
     if (item) {
       item.quantity = quantity;
     }
     
-    return { success: true, cart: this.cart };
+    this.carts.set(sessionId, cart);
+    return { success: true, cart: cart };
   }
 
-  removeFromCart(id) {
-    this.cart = this.cart.filter(item => item.id !== parseInt(id));
-    return { success: true, cart: this.cart };
+  removeFromCart(id, sessionId = 'default') {
+    const cart = this.getCart(sessionId);
+    const newCart = cart.filter(item => item.id !== parseInt(id));
+    this.carts.set(sessionId, newCart);
+    return { success: true, cart: newCart };
   }
 
-  clearCart() {
-    this.cart = [];
-    return { success: true, cart: this.cart };
+  clearCart(sessionId = 'default') {
+    this.carts.set(sessionId, []);
+    return { success: true, cart: [] };
   }
 
-  getCartTotal() {
-    return this.cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+  getCartTotal(sessionId = 'default') {
+    const cart = this.getCart(sessionId);
+    return cart.reduce((total, item) => total + (item.price * item.quantity), 0);
   }
 }
 

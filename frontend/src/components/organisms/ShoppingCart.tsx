@@ -29,6 +29,16 @@ interface ShoppingCartProps {
 
 const API_BASE = API_CONFIG.BASE_URL;
 
+// Generar session ID único
+const getSessionId = () => {
+  let sessionId = localStorage.getItem('sessionId');
+  if (!sessionId) {
+    sessionId = 'session_' + Math.random().toString(36).substr(2, 9) + '_' + Date.now();
+    localStorage.setItem('sessionId', sessionId);
+  }
+  return sessionId;
+};
+
 export const ShoppingCart: React.FC<ShoppingCartProps> = ({
   cart,
   cartTotal,
@@ -82,9 +92,12 @@ export const ShoppingCart: React.FC<ShoppingCartProps> = ({
   const createOrder = async (customerInfo: any) => {
     setIsCreatingOrder(true);
     try {
+      const sessionId = getSessionId();
       await axios.post(`${API_BASE}/orders`, {
         customerInfo,
         discountCode: appliedDiscount?.code
+      }, {
+        headers: { 'x-session-id': sessionId }
       });
 
       toast.success('¡Pedido creado exitosamente!');
