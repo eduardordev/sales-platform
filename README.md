@@ -450,85 +450,74 @@ vercel --prod
 #### Script para Railway (deploy-railway.sh)
 ```bash
 #!/bin/bash
-echo "🚀 Desplegando backend en Railway..."
+echo "Desplegando backend en Railway..."
 
 # Verificar que estamos en el directorio correcto
 if [ ! -f "backend/package.json" ]; then
-    echo "❌ Error: Ejecuta este script desde la raíz del proyecto"
+    echo "Error: Ejecuta este script desde la raíz del proyecto"
     exit 1
 fi
 
 # Instalar Railway CLI si no está instalado
 if ! command -v railway &> /dev/null; then
-    echo "📦 Instalando Railway CLI..."
+    echo "Instalando Railway CLI..."
     npm install -g @railway/cli
 fi
 
 # Login en Railway
-echo "🔐 Iniciando sesión en Railway..."
+echo "Iniciando sesión en Railway..."
 railway login
 
 # Link al proyecto
-echo "🔗 Conectando al proyecto Railway..."
+echo "Conectando al proyecto Railway..."
 railway link
 
 # Desplegar
-echo "🚀 Desplegando aplicación..."
+echo "Desplegando aplicación..."
 railway up
 
 # Ejecutar migraciones
-echo "🗄️ Ejecutando migraciones de base de datos..."
+echo "Ejecutando migraciones de base de datos..."
 railway run npx prisma db push
 
 # Poblar datos iniciales
-echo "🌱 Poblando códigos de descuento..."
+echo "Poblando códigos de descuento..."
 railway run npm run seed
 
-echo "✅ Despliegue completado!"
-echo "🌐 URL: https://tu-proyecto.railway.app"
+echo "Despliegue completado!"
+echo "URL: https://tu-proyecto.railway.app"
 ```
 
 #### Script para Vercel (deploy-vercel.sh)
 ```bash
 #!/bin/bash
-echo "🚀 Desplegando frontend en Vercel..."
+echo "Desplegando frontend en Vercel..."
 
 # Verificar que estamos en el directorio correcto
 if [ ! -f "frontend/package.json" ]; then
-    echo "❌ Error: Ejecuta este script desde la raíz del proyecto"
+    echo "Error: Ejecuta este script desde la raíz del proyecto"
     exit 1
 fi
 
 # Instalar Vercel CLI si no está instalado
 if ! command -v vercel &> /dev/null; then
-    echo "📦 Instalando Vercel CLI..."
+    echo "Instalando Vercel CLI..."
     npm install -g vercel
 fi
 
 # Login en Vercel
-echo "🔐 Iniciando sesión en Vercel..."
+echo "Iniciando sesión en Vercel..."
 vercel login
 
 # Desplegar
-echo "🚀 Desplegando aplicación..."
+echo "Desplegando aplicación..."
 cd frontend
 vercel --prod
 
-echo "✅ Despliegue completado!"
-echo "🌐 URL: https://tu-proyecto.vercel.app"
+echo "Despliegue completado!"
+echo "URL: https://tu-proyecto.vercel.app"
 ```
 
-### 🔍 Verificación Post-Despliegue
-
-#### Checklist de Verificación
-- [ ] **Backend Health Check**: `GET /health` responde correctamente
-- [ ] **API Products**: `GET /api/products` devuelve productos
-- [ ] **Frontend Loads**: La página principal carga sin errores
-- [ ] **Cart Functionality**: Agregar/quitar productos funciona
-- [ ] **Discount Codes**: Códigos PROD01 y SERVI01 funcionan
-- [ ] **Order Creation**: Crear pedidos funciona correctamente
-- [ ] **Database**: Pedidos se guardan en la base de datos
-- [ ] **CORS**: Frontend puede comunicarse con backend
 
 #### Comandos de Verificación
 ```bash
