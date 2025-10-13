@@ -1,0 +1,60 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model DiscountCode {
+  id          Int      @id @default(autoincrement())
+  code        String   @unique
+  type        String   // 'all', 'category', 'product'
+  value       Int      // percentage discount
+  description String?
+  category    String?  // for category-specific discounts
+  productIds  String?  // JSON array of product IDs for product-specific discounts
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  
+  @@map("discount_codes")
+}
+
+model Order {
+  id              Int      @id @default(autoincrement())
+  customerName    String
+  customerEmail   String
+  customerPhone   String?
+  customerAddress String?
+  customerCity    String?
+  customerZipCode String?
+  totalAmount     Decimal  @db.Decimal(10, 2)
+  discountCode    String?
+  status          String   @default("pending")
+  createdAt       DateTime @default(now())
+  
+  // Relations
+  items           OrderItem[]
+  
+  @@map("orders")
+}
+
+model OrderItem {
+  id           Int      @id @default(autoincrement())
+  orderId      Int
+  productId    Int
+  productTitle String
+  price        Decimal  @db.Decimal(10, 2)
+  quantity     Int
+  imageUrl     String?
+  createdAt    DateTime @default(now())
+  
+  // Relations
+  order        Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  
+  @@map("order_items")
+}
