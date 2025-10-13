@@ -2,36 +2,40 @@
 
 ## Descripción del Proyecto
 
-Plataforma web desarrollada para el evento de promociones anuales de la empresa, que permite a los clientes agregar productos a un carrito de compras, aplicar códigos de descuento y confirmar pedidos. El proyecto fue desarrollado asumiendo los roles de ambos equipos (Frontend y Backend) para garantizar una integración perfecta.
+Plataforma web desarrollada para eventos de promociones empresariales que permite a los clientes navegar por productos, gestionar un carrito de compras, aplicar códigos de descuento y completar pedidos de manera intuitiva. 
+
+El proyecto implementa una arquitectura moderna con separación clara entre frontend y backend, garantizando escalabilidad y mantenibilidad a largo plazo.
 
 ## Objetivos Cumplidos
 
 ### Funcionalidades Principales
-- **Agregar productos a un carrito** - Los clientes pueden seleccionar productos desde FakeStore API
-- **Ver el carrito** - Interfaz completa para gestionar productos seleccionados
-- **Eliminar productos** - Funcionalidad para remover items del carrito
-- **Aplicar códigos de descuento** - Sistema de cupones con diferentes tipos de descuento
-- **Confirmar pedido** - Proceso completo de checkout con validación
-- **Guardar en BD** - Persistencia de pedidos en PostgreSQL
-- **Visualizar pedidos** - Historial completo de compras realizadas
+- **Catálogo de productos** - Integración con FakeStore API para mostrar productos reales
+- **Gestión de carrito** - Agregar, eliminar y modificar cantidades de productos
+- **Sistema de descuentos** - Códigos promocionales con diferentes tipos de descuento
+- **Proceso de checkout** - Formulario completo con validación de datos del cliente
+- **Persistencia de datos** - Almacenamiento seguro de pedidos en PostgreSQL
+- **Historial de compras** - Visualización de pedidos anteriores del cliente
 
 ### Requerimientos Técnicos Cumplidos
-- **Arquitectura Molecular** - Implementada en Frontend y Backend
-- **Buenas Prácticas** - Código limpio, normalización de datos, seguridad
-- **SSR Frontend** - Next.js con Server-Side Rendering
-- **API Externa** - Integración con FakeStore API
-- **Base de Datos** - PostgreSQL con Prisma ORM
-- **Dockerización** - Contenedores para todos los servicios
-- **Códigos de Descuento** - PROD01 (10% general) y SERVI01 (15% electrónicos)
+- **Arquitectura Molecular** - Estructura modular y escalable en ambos extremos
+- **Buenas Prácticas** - Código limpio, normalización de datos y medidas de seguridad
+- **SSR Frontend** - Next.js con Server-Side Rendering para mejor SEO y rendimiento
+- **API Externa** - Integración robusta con FakeStore API
+- **Base de Datos** - PostgreSQL con Prisma ORM para gestión eficiente de datos
+- **Dockerización** - Contenedores optimizados para desarrollo y producción
+- **Sistema de Descuentos** - PROD01 (10% general) y SERVI01 (15% electrónicos)
 
 ## Arquitectura del Sistema
 
 ### Stack Tecnológico
-- **Frontend**: Next.js 15 + TypeScript + Tailwind CSS
-- **Backend**: Node.js + Express + Prisma ORM
-- **Base de Datos**: PostgreSQL (Xata Cloud)
-- **API Externa**: FakeStore API
+- **Frontend**: Next.js 15.5.4 + TypeScript + Tailwind CSS + Framer Motion
+- **Backend**: Node.js 18 + Express + Prisma ORM 6.17.1
+- **Base de Datos**: PostgreSQL (Railway Cloud)
+- **API Externa**: FakeStore API (https://fakestoreapi.com)
 - **Contenedores**: Docker + Docker Compose
+- **Despliegue**: Vercel (Frontend) + Railway (Backend)
+- **Gestión de Estado**: React Context + Local Storage
+- **Validación**: Zod (Frontend) + Express Validator (Backend)
 
 ### Arquitectura Molecular Implementada
 
@@ -244,18 +248,26 @@ npm run dev
 ## Características del Frontend
 
 ### Diseño y UX
-- **Estilo Minimalista**: Diseño limpio y profesional
-- **Responsive Design**: Adaptable a todos los dispositivos
-- **Animaciones**: Transiciones suaves con Framer Motion
-- **Loading States**: Indicadores de carga para mejor UX
-- **Modales**: Confirmaciones elegantes para acciones importantes
-- **Toast Notifications**: Feedback inmediato al usuario
+- **Estilo Minimalista**: Diseño limpio y profesional con enfoque en usabilidad
+- **Responsive Design**: Adaptable a todos los dispositivos (móvil, tablet, desktop)
+- **Animaciones Suaves**: Transiciones elegantes con Framer Motion
+- **Estados de Carga**: Indicadores visuales para mejorar la experiencia del usuario
+- **Modales Intuitivos**: Confirmaciones elegantes para acciones importantes
+- **Notificaciones Toast**: Feedback inmediato y no intrusivo
 
 ### Funcionalidades Avanzadas
-- **Búsqueda en Tiempo Real**: Filtrado instantáneo de productos
-- **Filtros por Categoría**: Navegación por tipo de producto
-- **Gestión de Estado**: Estado del carrito persistente
-- **Validación de Formularios**: Validación en tiempo real
+- **Búsqueda en Tiempo Real**: Filtrado instantáneo de productos mientras escribes
+- **Filtros Múltiples**: Por categoría, precio y ordenamiento
+- **Gestión de Estado**: Carrito persistente con sesiones únicas
+- **Validación de Formularios**: Validación en tiempo real con mensajes claros
+- **Navegación por Páginas**: Carrito como página separada para mejor UX
+
+### Server-Side Rendering (SSR)
+- **Carga Inicial Rápida**: Los productos se cargan en el servidor
+- **Mejor SEO**: Contenido visible para motores de búsqueda
+- **Experiencia Híbrida**: SSR para datos + CSR para interactividad
+- **Cache Inteligente**: Revalidación automática cada hora
+- **Arquitectura Modular**: Separación clara entre Server y Client Components
 
 ## 🔧 Scripts Disponibles
 
@@ -289,9 +301,15 @@ docker-compose restart          # Reiniciar servicios
 - **Health Check**: http://localhost:3001/health
 
 ### Producción (Vercel + Railway)
-- **Frontend**: https://tu-proyecto.vercel.app
-- **Backend API**: https://tu-proyecto.railway.app/api
-- **Health Check**: https://tu-proyecto.railway.app/health
+- **Frontend**: https://sales-platform-taupe.vercel.app/
+- **Backend API**: https://sales-platform-production-e841.up.railway.app/api
+- **Health Check**: https://sales-platform-production-e841.up.railway.app/health
+
+### Estado del Proyecto
+✅ **Completamente funcional** - Todas las funcionalidades implementadas y probadas
+✅ **Desplegado en producción** - Frontend en Vercel, Backend en Railway
+✅ **Base de datos configurada** - PostgreSQL con datos de prueba
+✅ **SSR implementado** - Server-Side Rendering funcionando correctamente
 
 ## Métricas y Rendimiento
 
@@ -588,16 +606,30 @@ railway logs --service backend
 4. Merge a `main`
 5. Despliegue automático en ambos servicios
 
+## Flujo de Usuario
+
+### Experiencia de Compra
+1. **Exploración**: El usuario navega por el catálogo de productos con filtros y búsqueda
+2. **Selección**: Agrega productos al carrito con cantidades específicas
+3. **Revisión**: Accede a la página del carrito para revisar y modificar productos
+4. **Descuentos**: Aplica códigos promocionales para obtener descuentos
+5. **Checkout**: Completa el formulario con datos personales y de envío
+6. **Confirmación**: Recibe confirmación del pedido y puede ver el historial
+
+### Códigos de Descuento Disponibles
+- **PROD01**: 10% de descuento en todos los productos
+- **SERVI01**: 15% de descuento en productos de electrónicos
+
 ## Checklist de Requerimientos
 
 ### ✅ Funcionalidades Principales
-- [x] Agregar productos a un carrito
-- [x] Ver el carrito con productos seleccionados
-- [x] Eliminar productos del carrito
-- [x] Aplicar códigos de descuento (PROD01, SERVI01)
-- [x] Confirmar pedido con datos del cliente
-- [x] Guardar pedido en base de datos
-- [x] Visualizar historial de pedidos
+- [x] Catálogo de productos con integración a FakeStore API
+- [x] Gestión completa del carrito (agregar, eliminar, modificar cantidades)
+- [x] Sistema de códigos de descuento con validación
+- [x] Proceso de checkout con formulario completo
+- [x] Persistencia de pedidos en base de datos PostgreSQL
+- [x] Historial de pedidos con detalles completos
+- [x] Interfaz responsive y accesible
 
 ### ✅ Requerimientos Técnicos
 - [x] Arquitectura molecular en Frontend y Backend
