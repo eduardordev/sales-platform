@@ -1,0 +1,64 @@
+'use client';
+
+import { useEffect } from 'react';
+import { useCart } from '../../components/providers/ClientCartProvider';
+import { ShoppingCart } from '../../components/organisms/ShoppingCart';
+
+export default function CartPage() {
+  const { cart, cartTotal, removeFromCart, updateQuantity, clearCart } = useCart();
+
+  // Función dummy para cerrar (no necesaria en página separada)
+  const handleClose = () => {
+    // En una página separada, podríamos redirigir a la página principal
+    window.history.back();
+  };
+
+  return (
+    <div className="min-h-screen bg-gray-100">
+      {/* Header */}
+      <header className="bg-white fixed top-0 left-0 right-0 z-50 shadow-sm">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center py-6">
+            <div className="flex items-center">
+              <div className="text-2xl font-bold text-black">+</div>
+              <h1 className="text-2xl font-bold text-black ml-2">
+                promociones™
+              </h1>
+            </div>
+            
+            <nav className="hidden md:flex space-x-8">
+              <a href="/" className="text-gray-600 hover:text-black">Tienda</a>
+              <a href="/orders" className="text-gray-600 hover:text-black">Pedidos</a>
+            </nav>
+            
+            <div className="flex items-center space-x-6">
+              <a 
+                href="/" 
+                className="flex items-center space-x-2 text-gray-600 hover:text-black transition-colors"
+              >
+                <svg className="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                </svg>
+                <span className="text-sm font-medium">Mi cuenta</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* Cart Content */}
+      <div className="pt-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          <ShoppingCart 
+            cart={cart} 
+            cartTotal={cartTotal}
+            onRemove={removeFromCart}
+            onUpdateQuantity={updateQuantity}
+            onClearCart={clearCart}
+            onClose={handleClose}
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
