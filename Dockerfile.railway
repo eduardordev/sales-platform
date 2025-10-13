@@ -16,6 +16,12 @@ RUN npm install --omit=dev
 # Copy backend source code
 COPY backend/ .
 
+# Copy Docker start script
+COPY start-docker.sh ./
+
+# Make start script executable
+RUN chmod +x start-docker.sh
+
 # Generate Prisma client
 RUN npx prisma generate
 
@@ -26,5 +32,5 @@ EXPOSE 3001
 HEALTHCHECK --interval=30s --timeout=10s --start-period=30s --retries=3 \
   CMD curl -f http://localhost:3001/health || exit 1
 
-# Start the application
-CMD ["npm", "start"]
+# Start the application using our enhanced Docker start script
+CMD ["./start-docker.sh"]
