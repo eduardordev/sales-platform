@@ -154,14 +154,27 @@ export const ClientCartProvider: React.FC<ClientCartProviderProps> = ({ children
       
       {/* Shopping Cart Modal */}
       {showCart && (
-        <ShoppingCart 
-          cart={cart} 
-          cartTotal={cartTotal}
-          onRemove={removeFromCart}
-          onUpdateQuantity={updateQuantity}
-          onClearCart={clearCart}
-          onClose={() => setShowCart(false)}
-        />
+        <div className="fixed inset-0 z-50 overflow-hidden">
+          {/* Backdrop */}
+          <div 
+            className="absolute inset-0 bg-black bg-opacity-50"
+            onClick={() => setShowCart(false)}
+          />
+          
+          {/* Modal */}
+          <div className="relative flex items-center justify-center min-h-screen p-4">
+            <div className="relative bg-white rounded-lg shadow-xl max-w-4xl w-full max-h-[90vh] overflow-hidden">
+              <ShoppingCart 
+                cart={cart} 
+                cartTotal={cartTotal}
+                onRemove={removeFromCart}
+                onUpdateQuantity={updateQuantity}
+                onClearCart={clearCart}
+                onClose={() => setShowCart(false)}
+              />
+            </div>
+          </div>
+        </div>
       )}
     </CartContext.Provider>
   );
