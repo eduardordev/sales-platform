@@ -1,8 +1,6 @@
-import { ProductGrid } from '../components/organisms/ProductGrid';
 import { ClientCartProvider } from '../components/providers/ClientCartProvider';
 import { CartButton } from '../components/molecules/CartButton';
-import { Filters } from '../components/molecules/Filters';
-import { PageLoader } from '../components/atoms/Loader';
+import { ClientProductSection } from '../components/organisms/ClientProductSection';
 
 // Server Component - se ejecuta en el servidor (SSR)
 export default async function Home() {
@@ -54,18 +52,8 @@ export default async function Home() {
             </div>
           </header>
 
-          {/* Search Filters */}
-          <section className="bg-white pt-24">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-              <Filters products={products} onFilterChange={() => {}} />
-            </div>
-          </section>
-
-          <div className="bg-gray-100">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-              <ProductGrid products={products} />
-            </div>
-          </div>
+          {/* Client Component Section */}
+          <ClientProductSection products={products} />
         </div>
       </ClientCartProvider>
     );
