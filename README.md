@@ -269,7 +269,7 @@ npm run dev
 - **Cache Inteligente**: Revalidación automática cada hora
 - **Arquitectura Modular**: Separación clara entre Server y Client Components
 
-## 🔧 Scripts Disponibles
+## Scripts Disponibles
 
 ### Backend
 ```bash
@@ -354,7 +354,7 @@ docker-compose restart          # Reiniciar servicios
 - **Database Migration**: Migraciones automáticas
 - **Logging**: Logs estructurados para monitoreo
 
-## 🚀 Guía de Despliegue en Producción
+## Guía de Despliegue en Producción
 
 ### Despliegue del Backend en Railway
 
@@ -463,7 +463,7 @@ vercel --prod
 - **Frontend**: `https://tu-proyecto.vercel.app`
 - **Funcionalidad**: Verifica que el carrito y pedidos funcionen correctamente
 
-### 🔧 Scripts de Despliegue Automatizado
+### Scripts de Despliegue Automatizado
 
 #### Script para Railway (deploy-railway.sh)
 ```bash
@@ -547,7 +547,7 @@ curl https://tu-proyecto.railway.app/api/products
 curl https://tu-proyecto.vercel.app
 ```
 
-### 🛠️ Troubleshooting
+### Troubleshooting
 
 #### Problemas Comunes
 
@@ -576,7 +576,7 @@ npm run build
 - Verificar que todas las variables estén configuradas en ambos servicios
 - Asegurarse de que las URLs sean correctas y accesibles
 
-### 📊 Monitoreo y Logs
+### Monitoreo y Logs
 
 #### Railway Logs
 ```bash
@@ -592,7 +592,7 @@ railway logs --service backend
 - Monitorear métricas de rendimiento
 - Revisar errores en tiempo real
 
-### 🔄 Actualizaciones Automáticas
+### Actualizaciones Automáticas
 
 #### Configuración de CI/CD
 - **Railway**: Despliegue automático en push a `main`
@@ -622,7 +622,7 @@ railway logs --service backend
 
 ## Checklist de Requerimientos
 
-### ✅ Funcionalidades Principales
+###  Funcionalidades Principales
 - [x] Catálogo de productos con integración a FakeStore API
 - [x] Gestión completa del carrito (agregar, eliminar, modificar cantidades)
 - [x] Sistema de códigos de descuento con validación
@@ -631,7 +631,7 @@ railway logs --service backend
 - [x] Historial de pedidos con detalles completos
 - [x] Interfaz responsive y accesible
 
-### ✅ Requerimientos Técnicos
+###  Requerimientos Técnicos
 - [x] Arquitectura molecular en Frontend y Backend
 - [x] Buenas prácticas de desarrollo
 - [x] Normalización de datos en BD
@@ -641,7 +641,7 @@ railway logs --service backend
 - [x] Dockerización completa
 - [x] Seguridad y validación
 
-### ✅ Stack Tecnológico
+###  Stack Tecnológico
 - [x] Next.js (Frontend)
 - [x] Node.js (Backend)
 - [x] PostgreSQL (Base de datos)
