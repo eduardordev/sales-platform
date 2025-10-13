@@ -10,18 +10,30 @@ npm install
 echo "🔧 Generating Prisma client..."
 npx prisma generate
 
-# Run database migrations
+# Run database migrations (with error handling)
 echo "🗄️ Running database migrations..."
-npx prisma db push
+if npx prisma db push; then
+    echo "✅ Database migrations successful"
+else
+    echo "⚠️ Database migrations failed, but continuing..."
+fi
 
-# Clear existing seed data and regenerate
+# Clear existing seed data and regenerate (with error handling)
 echo "🧹 Clearing existing seed data..."
-npx prisma db seed --reset
+if npx prisma db seed --reset; then
+    echo "✅ Seed reset successful"
+else
+    echo "⚠️ Seed reset failed, but continuing..."
+fi
 
-# Seed initial data
+# Seed initial data (with error handling)
 echo "🌱 Seeding initial data..."
-npm run seed
+if npm run seed; then
+    echo "✅ Seed data populated successfully"
+else
+    echo "⚠️ Seed data population failed, but continuing..."
+fi
 
 # Start the application
 echo "🚀 Starting server..."
-npm start
+exec npm start
