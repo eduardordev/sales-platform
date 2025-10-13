@@ -10,27 +10,21 @@ WORKDIR /app
 # Copy package files
 COPY backend/package*.json ./
 
-# Install dependencies (use npm install instead of npm ci for better compatibility)
+# Install dependencies
 RUN npm install --omit=dev
 
 # Copy backend source code
 COPY backend/ .
 
-# Copy Docker start script
-COPY start-docker-simple.sh ./
-
-# Make start script executable
-RUN chmod +x start-docker-simple.sh
-
 # Generate Prisma client
 RUN npx prisma generate
 
-# Expose port
-EXPOSE 3001
+# Expose port (Railway will assign this dynamically)
+EXPOSE $PORT
 
-# Health check with curl
+# Health check with curl (use dynamic port)
 HEALTHCHECK --interval=30s --timeout=10s --start-period=30s --retries=3 \
-  CMD curl -f http://localhost:3001/health || exit 1
+  CMD curl -f http://localhost:$PORT/health || exit 1
 
-# Start the application using our enhanced Docker start script
-CMD ["./start-docker-simple.sh"]
+# Start the application directly
+CMD ["npm", "start"]
