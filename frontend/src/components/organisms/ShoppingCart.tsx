@@ -35,6 +35,9 @@ const getSessionId = () => {
   if (!sessionId) {
     sessionId = 'session_' + Math.random().toString(36).substr(2, 9) + '_' + Date.now();
     localStorage.setItem('sessionId', sessionId);
+    console.log('ShoppingCart - New session ID created:', sessionId);
+  } else {
+    console.log('ShoppingCart - Using existing session ID:', sessionId);
   }
   return sessionId;
 };

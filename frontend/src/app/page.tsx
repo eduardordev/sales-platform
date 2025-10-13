@@ -18,6 +18,9 @@ const getSessionId = () => {
   if (!sessionId) {
     sessionId = 'session_' + Math.random().toString(36).substr(2, 9) + '_' + Date.now();
     localStorage.setItem('sessionId', sessionId);
+    console.log('Frontend - New session ID created:', sessionId);
+  } else {
+    console.log('Frontend - Using existing session ID:', sessionId);
   }
   return sessionId;
 };
