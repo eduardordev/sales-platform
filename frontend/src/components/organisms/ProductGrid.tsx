@@ -1,6 +1,9 @@
+'use client';
+
 import React from 'react';
 import { motion } from 'framer-motion';
 import { ProductCard } from '../molecules/ProductCard';
+import { useCart } from '../providers/ClientCartProvider';
 
 interface Product {
   id: number;
@@ -17,10 +20,11 @@ interface Product {
 
 interface ProductGridProps {
   products: Product[];
-  onAddToCart: (product: Product, quantity: number) => void;
 }
 
-export const ProductGrid: React.FC<ProductGridProps> = ({ products, onAddToCart }) => {
+export const ProductGrid: React.FC<ProductGridProps> = ({ products }) => {
+  const { addToCart } = useCart();
+
   return (
     <motion.div 
       className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
@@ -41,7 +45,7 @@ export const ProductGrid: React.FC<ProductGridProps> = ({ products, onAddToCart 
         >
           <ProductCard
             product={product}
-            onAddToCart={onAddToCart}
+            onAddToCart={addToCart}
           />
         </motion.div>
       ))}
