@@ -1,10 +1,10 @@
 'use client';
 
 import { useEffect } from 'react';
-import { useCart } from '../../components/providers/ClientCartProvider';
+import { ClientCartProvider, useCart } from '../../components/providers/ClientCartProvider';
 import { ShoppingCart } from '../../components/organisms/ShoppingCart';
 
-export default function CartPage() {
+function CartContent() {
   const { cart, cartTotal, removeFromCart, updateQuantity, clearCart } = useCart();
 
   // Función dummy para cerrar (no necesaria en página separada)
@@ -60,5 +60,13 @@ export default function CartPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function CartPage() {
+  return (
+    <ClientCartProvider>
+      <CartContent />
+    </ClientCartProvider>
   );
 }
